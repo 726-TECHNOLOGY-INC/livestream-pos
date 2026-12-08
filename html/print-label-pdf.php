@@ -44,6 +44,9 @@ $origin = isset($_GET["origin"]) ? trim($_GET["origin"]) : "";
 $originNameTemp = ($origin === "") ? "" : htmlspecialchars($origin, ENT_QUOTES, 'UTF-8');
 $originName = htmlspecialchars_decode(str_replace("&#34;", "\"", $originNameTemp));
 
+$dow = isset($_GET["dow"]) ? trim($_GET["dow"]) : ""; 
+$dowName = ($dow === "") ? date('l') : htmlspecialchars($dow, ENT_QUOTES, 'UTF-8');
+
 $stage = isset($_GET["stage"]) ? trim($_GET["stage"]) : ""; 
 $stageNameTemp = ($stage === "") ? "" : htmlspecialchars($stage, ENT_QUOTES, 'UTF-8');
 $stageName = " " . htmlspecialchars_decode(str_replace("&#34;", "\"", $stageNameTemp));
@@ -83,7 +86,7 @@ switch ($labelSize) {
 
         PDF_setfont($p2, $fontHelveticaBold, 9.0);
         PDF_show_xy($p2, $originName, 6, 62);
-        PDF_show_xy_right($p2, $fontHelveticaBold, date('l') . $stageName, 202, 62);
+        PDF_show_xy_right($p2, $fontHelveticaBold, trim($dowName . $stageName), 202, 62);
 
         break;
 }
